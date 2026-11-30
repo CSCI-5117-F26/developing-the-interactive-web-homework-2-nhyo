@@ -33,5 +33,18 @@
 	</ul>
 {/if}
 
+<h2>Categories</h2>
+{#if data.categories.length === 0}
+	<p>No categories.</p>
+{:else}
+	<ul class="pure-menu-list">
+		{#each data.categories as category}
+			<li class="pure-menu-item">
+				<a href={`/todos/${encodeURIComponent(category)}`}>{category}</a>
+			</li>
+		{/each}
+	</ul>
+{/if}
+
 <a class="pure-button" href="/done">Done items</a>
 <a class="pure-button" href="/auth/logout">Log out</a>

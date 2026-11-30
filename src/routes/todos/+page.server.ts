@@ -1,10 +1,10 @@
 import { fail } from '@sveltejs/kit';
 import { requireUser } from '../../lib/server/auth';
-import { completeTodo, createTodo, listTodos } from '../../lib/server/db';
+import { completeTodo, createTodo, listCategories, listTodos } from '../../lib/server/db';
 
 export async function load({ locals }) {
 	const user = requireUser(locals);
-	return { todos: await listTodos(user.id, false) };
+	return { todos: await listTodos(user.id, false), categories: await listCategories(user.id) };
 }
 
 export const actions = {

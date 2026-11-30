@@ -103,6 +103,13 @@ export async function listTodos(userId: string, completed: boolean, category?: s
 	return todos.map(todoView);
 }
 
+export async function listCategories(userId: string): Promise<string[]> {
+	const todos = await (await todoCollection())
+		.find({ userId, category: { $exists: true, $nin: [null, ''] } }, { projection: { category: 1 } })
+		.toArray();
+	return [...new Set(todos.map((todo) => todo.category).filter((category): category is string => Boolean(category)))].sort();
+}
+
 export async function findTodo(userId: string, id: string): Promise<Todo | null> {
 	const todoId = objectId(id);
 	if (!todoId) return null;
