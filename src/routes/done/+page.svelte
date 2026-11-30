@@ -13,12 +13,12 @@
 {#if data.todos.length === 0}
 	<p>No done to-do items.</p>
 {:else}
-	<ul>
+	<ul class="pure-menu-list">
 		{#each data.todos as todo}
-			<li><a href={`/todo/${todo.id}`}>{todo.text}</a></li>
+			<li class="pure-menu-item"><a href={`/todo/${todo.id}`}>{todo.text}</a></li>
 		{/each}
 	</ul>
 {/if}
 
-<a href="/todos">Back to to-dos</a>
-<a href="/auth/logout">Log out</a>
+<a class="pure-button" href="/todos">Back to to-dos</a>
+<a class="pure-button" href="/auth/logout">Log out</a>
