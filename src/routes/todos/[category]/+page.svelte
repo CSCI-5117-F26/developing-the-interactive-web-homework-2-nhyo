@@ -34,5 +34,5 @@
 {/if}
 
 <a class="pure-button" href="/todos">All to-dos</a>
-<a class="pure-button" href="/done">Done items</a>
+<a class="pure-button" href={`/done/${data.category}`}>Done items</a>
 <a class="pure-button" href="/auth/logout">Log out</a>
