@@ -1,2 +1,6 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<svelte:head>
+	<title>To-Do List</title>
+</svelte:head>
+
+<h1>To-Do List</h1>
+<a href="/auth/login">Log in</a>
