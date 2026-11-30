@@ -1,7 +1,11 @@
+import {
+	AUTH0_BASE_URL,
+	AUTH0_CLIENT_ID,
+	AUTH0_CLIENT_SECRET,
+	AUTH0_DOMAIN
+} from '$app/env/private';
 import { redirect, type Cookies } from '@sveltejs/kit';
 import { createSession, deleteSession, getSession, type User } from './db';
-
-const env = process.env;
 
 const SESSION_COOKIE = 'hw2_session';
 const TRANSACTION_COOKIE = 'hw2_auth_transaction';
@@ -13,7 +17,12 @@ type Transaction = {
 };
 
 function required(name: string): string {
-	const value = env[name];
+	const value = {
+		AUTH0_DOMAIN,
+		AUTH0_CLIENT_ID,
+		AUTH0_CLIENT_SECRET,
+		AUTH0_BASE_URL
+	}[name as 'AUTH0_DOMAIN' | 'AUTH0_CLIENT_ID' | 'AUTH0_CLIENT_SECRET' | 'AUTH0_BASE_URL'];
 	if (!value) throw new Error(`${name} is not configured`);
 	return value;
 }
@@ -23,7 +32,7 @@ function domain(): string {
 }
 
 function baseUrl(origin: string): string {
-	return (env.AUTH0_BASE_URL || origin).replace(/\/$/, '');
+	return (AUTH0_BASE_URL || origin).replace(/\/$/, '');
 }
 
 function randomHex(length: number): string {

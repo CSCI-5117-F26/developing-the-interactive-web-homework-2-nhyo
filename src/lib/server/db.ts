@@ -1,6 +1,5 @@
+import { MONGODB_DB_NAME, MONGODB_URI } from '$app/env/private';
 import { MongoClient, ObjectId, type Collection, type Db } from 'mongodb';
-
-const env = process.env;
 
 export type User = {
 	id: string;
@@ -43,13 +42,13 @@ function randomToken(): string {
 }
 
 async function getDb(): Promise<Db> {
-	if (!env.MONGODB_URI) throw new Error('MONGODB_URI is not configured');
+	if (!MONGODB_URI) throw new Error('MONGODB_URI is not configured');
 	if (!globalForMongo.__hw2MongoPromise) {
-		globalForMongo.__hw2MongoClient ??= new MongoClient(env.MONGODB_URI);
+		globalForMongo.__hw2MongoClient ??= new MongoClient(MONGODB_URI);
 		globalForMongo.__hw2MongoPromise = globalForMongo.__hw2MongoClient.connect();
 	}
 	const client = await globalForMongo.__hw2MongoPromise;
-	return client.db(env.MONGODB_DB_NAME || 'csci5117-homework-2');
+	return client.db(MONGODB_DB_NAME || 'csci5117-homework-2');
 }
 
 async function todoCollection(): Promise<Collection<TodoDocument>> {

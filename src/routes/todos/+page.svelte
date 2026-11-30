@@ -33,5 +33,5 @@
 	</ul>
 {/if}
 
-<a href="/done">Done items</a>
-<a href="/auth/logout">Log out</a>
+<a href="/done"><button>Done items</button></a>
+<a href="/auth/logout"><button>Log out</button></a>
