@@ -1,3 +1,9 @@
+<script lang="ts">
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+</script>
+
 <svelte:head>
 	<title>To-Do List</title>
 </svelte:head>
@@ -11,6 +17,21 @@
 </form>
 
 <h2>To-do items</h2>
-<p>No active to-do items.</p>
+{#if data.todos.length === 0}
+	<p>No active to-do items.</p>
+{:else}
+	<ul>
+		{#each data.todos as todo}
+			<li>
+				<a href={`/todo/${todo.id}`} style="display: inline-block; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom;">{todo.text}</a>
+				<form method="POST" action="?/complete" style="display: inline-block;">
+					<input type="hidden" name="id" value={todo.id} />
+					<button type="submit">Done</button>
+				</form>
+			</li>
+		{/each}
+	</ul>
+{/if}
 
 <a href="/done">Done items</a>
+<a href="/auth/logout">Log out</a>
