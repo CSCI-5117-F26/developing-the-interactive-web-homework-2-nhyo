@@ -10,7 +10,7 @@
 
 <h1>To-Do List</h1>
 
-<form method="POST">
+<form method="POST" action="?/create">
 	<label for="text">New to-do</label>
 	<input id="text" name="text" required />
 	<button type="submit">Add</button>

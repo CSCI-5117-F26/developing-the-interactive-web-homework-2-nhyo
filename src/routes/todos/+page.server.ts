@@ -8,7 +8,7 @@ export async function load({ locals }) {
 }
 
 export const actions = {
-	default: async ({ request, locals }) => {
+	create: async ({ request, locals }) => {
 		const user = requireUser(locals);
 		const form = await request.formData();
 		const text = String(form.get('text') || '').trim();
