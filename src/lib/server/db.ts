@@ -11,6 +11,7 @@ export type Todo = {
 	id: string;
 	text: string;
 	completed: boolean;
+	category: string | null;
 	createdAt: string;
 	updatedAt: string;
 };
@@ -20,6 +21,7 @@ type TodoDocument = {
 	userId: string;
 	text: string;
 	completed: boolean;
+	category?: string | null;
 	createdAt: Date;
 	updatedAt: Date;
 };
@@ -68,6 +70,7 @@ function todoView(todo: TodoDocument): Todo {
 		id: todo._id.toHexString(),
 		text: todo.text,
 		completed: todo.completed,
+		category: todo.category ?? null,
 		createdAt: todo.createdAt.toISOString(),
 		updatedAt: todo.updatedAt.toISOString()
 	};
@@ -93,8 +96,10 @@ export async function deleteSession(token: string): Promise<void> {
 	await (await sessionCollection()).deleteOne({ _id: token });
 }
 
-export async function listTodos(userId: string, completed: boolean): Promise<Todo[]> {
-	const todos = await (await todoCollection()).find({ userId, completed }).sort({ createdAt: -1 }).toArray();
+export async function listTodos(userId: string, completed: boolean, category?: string): Promise<Todo[]> {
+	const filter: { userId: string; completed: boolean; category?: string } = { userId, completed };
+	if (category) filter.category = category;
+	const todos = await (await todoCollection()).find(filter).sort({ createdAt: -1 }).toArray();
 	return todos.map(todoView);
 }
 
@@ -105,13 +110,14 @@ export async function findTodo(userId: string, id: string): Promise<Todo | null>
 	return todo ? todoView(todo) : null;
 }
 
-export async function createTodo(userId: string, text: string): Promise<void> {
+export async function createTodo(userId: string, text: string, category?: string): Promise<void> {
 	const now = new Date();
 	await (await todoCollection()).insertOne({
 		_id: new ObjectId(),
 		userId,
 		text,
 		completed: false,
+		category: category || null,
 		createdAt: now,
 		updatedAt: now
 	});
