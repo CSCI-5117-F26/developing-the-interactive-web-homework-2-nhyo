@@ -32,6 +32,13 @@ type SessionDocument = {
 	expiresAt: Date;
 };
 
+type CategoryDocument = {
+	_id: ObjectId;
+	userId: string;
+	name: string;
+	createdAt: Date;
+};
+
 const globalForMongo = globalThis as typeof globalThis & {
 	__hw2MongoClient?: MongoClient;
 	__hw2MongoPromise?: Promise<MongoClient>;
@@ -59,6 +66,10 @@ async function todoCollection(): Promise<Collection<TodoDocument>> {
 
 async function sessionCollection(): Promise<Collection<SessionDocument>> {
 	return (await getDb()).collection<SessionDocument>('sessions');
+}
+
+async function categoryCollection(): Promise<Collection<CategoryDocument>> {
+	return (await getDb()).collection<CategoryDocument>('categories');
 }
 
 function objectId(value: string): ObjectId | null {
@@ -104,10 +115,28 @@ export async function listTodos(userId: string, completed: boolean, category?: s
 }
 
 export async function listCategories(userId: string): Promise<string[]> {
-	const todos = await (await todoCollection())
-		.find({ userId, category: { $exists: true, $nin: [null, ''] } }, { projection: { category: 1 } })
-		.toArray();
-	return [...new Set(todos.map((todo) => todo.category).filter((category): category is string => Boolean(category)))].sort();
+	const categories = await (await categoryCollection()).find({ userId }).sort({ name: 1 }).toArray();
+	return categories.map((category) => category.name);
+}
+
+export async function categoryExists(userId: string, name: string): Promise<boolean> {
+	return Boolean(await (await categoryCollection()).findOne({ userId, name }));
+}
+
+export async function createCategory(userId: string, name: string): Promise<boolean> {
+	if (await categoryExists(userId, name)) return false;
+	await (await categoryCollection()).insertOne({
+		_id: new ObjectId(),
+		userId,
+		name,
+		createdAt: new Date()
+	});
+	return true;
+}
+
+export async function deleteCategory(userId: string, name: string): Promise<boolean> {
+	const result = await (await categoryCollection()).deleteOne({ userId, name });
+	return result.deletedCount === 1;
 }
 
 export async function findTodo(userId: string, id: string): Promise<Todo | null> {

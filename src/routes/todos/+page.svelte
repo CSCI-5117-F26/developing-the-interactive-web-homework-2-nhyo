@@ -34,6 +34,11 @@
 {/if}
 
 <h2>Categories</h2>
+<form class="pure-form" method="POST" action="?/createCategory">
+	<input name="category" placeholder="New category" required />
+	<button class="pure-button pure-button-primary" type="submit">Create category</button>
+</form>
+
 {#if data.categories.length === 0}
 	<p>No categories.</p>
 {:else}
@@ -41,6 +46,10 @@
 		{#each data.categories as category}
 			<li class="pure-menu-item">
 				<a href={`/todos/${encodeURIComponent(category)}`}>{category}</a>
+				<form class="pure-form" method="POST" action="?/deleteCategory">
+					<input type="hidden" name="category" value={category} />
+					<button class="pure-button" type="submit">Delete</button>
+				</form>
 			</li>
 		{/each}
 	</ul>
