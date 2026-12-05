@@ -5,11 +5,10 @@
 </script>
 
 <svelte:head>
-	<title>To-Do Item</title>
+	<title>Kelvin's To-Do List</title>
 </svelte:head>
 
 <h1>To-Do Item</h1>
-<p>Item ID: {data.todo.id}</p>
 
 <form class="pure-form pure-form-stacked" method="POST">
 	<label for="text">To-do text</label>
@@ -32,4 +31,4 @@
 </form>
 
 <a class="pure-button" href="/todos">Back to to-dos</a>
-<a class="pure-button" href="/auth/logout">Log out</a>
+<p><a class="pure-button" href="/auth/logout">Log out</a></p>

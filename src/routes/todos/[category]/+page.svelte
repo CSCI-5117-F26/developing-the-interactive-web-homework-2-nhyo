@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-	<title>To-Do List - {data.category}</title>
+	<title>Kelvin's To-Do List</title>
 </svelte:head>
 
 <h1>To-Do List: {data.category}</h1>
@@ -47,4 +47,4 @@
 
 <a class="pure-button" href="/todos">All to-dos</a>
 <a class="pure-button" href={`/done/${data.category}`}>Done items</a>
-<a class="pure-button" href="/auth/logout">Log out</a>
+<p><a class="pure-button" href="/auth/logout">Log out</a></p>

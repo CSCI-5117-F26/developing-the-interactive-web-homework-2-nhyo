@@ -24,7 +24,7 @@
 </script>
 
 <svelte:head>
-	<title>Authentication</title>
+	<title>Kelvin's To-Do List</title>
 </svelte:head>
 
 <h1>{mode === 'signIn' ? 'Log in' : 'Create account'}</h1>

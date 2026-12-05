@@ -5,10 +5,8 @@
 </script>
 
 <svelte:head>
-	<title>To-Do List</title>
+	<title>Kelvin's To-Do List</title>
 </svelte:head>
-
-<h1>To-Do List</h1>
 
 <form class="pure-form pure-form-stacked" method="POST" action="?/create">
 	<label for="text">New to-do</label>
@@ -77,5 +75,6 @@
 	</table>
 {/if}
 
-<p><a class="pure-button" href="/done">Done items</a></p>
+<h2>Done items</h2>
+<p><a class="pure-button" href="/done">View done items</a></p>
 <p><a class="pure-button" href="/auth/logout">Log out</a></p>

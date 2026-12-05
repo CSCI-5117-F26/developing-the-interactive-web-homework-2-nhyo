@@ -148,3 +148,13 @@ export async function completeTodo(userId: string, id: string): Promise<boolean>
 	);
 	return result.matchedCount === 1;
 }
+
+export async function uncompleteTodo(userId: string, id: string): Promise<boolean> {
+	const todoId = objectId(id);
+	if (!todoId) return false;
+	const result = await (await todoCollection()).updateOne(
+		{ _id: todoId, userId },
+		{ $set: { completed: false, updatedAt: new Date() } }
+	);
+	return result.matchedCount === 1;
+}
