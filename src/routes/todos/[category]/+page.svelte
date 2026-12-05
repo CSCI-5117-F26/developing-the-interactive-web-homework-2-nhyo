@@ -20,17 +20,29 @@
 {#if data.todos.length === 0}
 	<p>No active to-do items in this category.</p>
 {:else}
-	<ul class="pure-menu-list">
-		{#each data.todos as todo}
-			<li class="pure-menu-item">
-				<a href={`/todo/${todo.id}`}>{todo.text.slice(0, 40)}{todo.text.length > 40 ? '...' : ''}</a>
-				<form method="POST" action="?/complete">
-					<input type="hidden" name="id" value={todo.id} />
-					<button class="pure-button" type="submit">Done</button>
-				</form>
-			</li>
-		{/each}
-	</ul>
+	<table class="pure-table pure-table-bordered">
+		<thead>
+			<tr>
+				<th scope="col">To-do</th>
+				<th scope="col">Action</th>
+			</tr>
+		</thead>
+		<tbody>
+			{#each data.todos as todo}
+				<tr>
+					<td>
+						<a href={`/todo/${todo.id}`}>{todo.text.slice(0, 40)}{todo.text.length > 40 ? '...' : ''}</a>
+					</td>
+					<td>
+						<form method="POST" action="?/complete">
+							<input type="hidden" name="id" value={todo.id} />
+							<button class="pure-button pure-button-small" type="submit">Done</button>
+						</form>
+					</td>
+				</tr>
+			{/each}
+		</tbody>
+	</table>
 {/if}
 
 <a class="pure-button" href="/todos">All to-dos</a>
