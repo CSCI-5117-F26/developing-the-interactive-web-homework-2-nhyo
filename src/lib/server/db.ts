@@ -163,13 +163,14 @@ export async function updateTodo(
 	userId: string,
 	id: string,
 	text: string,
-	completed: boolean
+	completed: boolean,
+	category: string | null = null
 ): Promise<boolean> {
 	const todoId = objectId(id);
 	if (!todoId) return false;
 	const result = await (await todoCollection()).updateOne(
 		{ _id: todoId, userId },
-		{ $set: { text, completed, updatedAt: new Date() } }
+		{ $set: { text, completed, category, updatedAt: new Date() } }
 	);
 	return result.matchedCount === 1;
 }

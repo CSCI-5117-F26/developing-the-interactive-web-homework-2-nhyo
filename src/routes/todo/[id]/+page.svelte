@@ -20,6 +20,14 @@
 		Done
 	</label>
 
+	<label for="category">Category</label>
+	<select id="category" name="category" value={data.todo.category ?? ''}>
+		<option value="">No category</option>
+		{#each data.categories as category}
+			<option value={category}>{category}</option>
+		{/each}
+	</select>
+
 	<button class="pure-button pure-button-primary" type="submit">Save</button>
 </form>
 
