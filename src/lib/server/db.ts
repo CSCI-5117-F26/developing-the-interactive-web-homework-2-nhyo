@@ -26,12 +26,6 @@ type TodoDocument = {
 	updatedAt: Date;
 };
 
-type SessionDocument = {
-	_id: string;
-	user: User;
-	expiresAt: Date;
-};
-
 type CategoryDocument = {
 	_id: ObjectId;
 	userId: string;
@@ -43,12 +37,6 @@ const globalForMongo = globalThis as typeof globalThis & {
 	__hw2MongoClient?: MongoClient;
 	__hw2MongoPromise?: Promise<MongoClient>;
 };
-
-function randomToken(): string {
-	const bytes = new Uint8Array(32);
-	crypto.getRandomValues(bytes);
-	return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-}
 
 async function getDb(): Promise<Db> {
 	if (!MONGODB_URI) throw new Error('MONGODB_URI is not configured');
@@ -62,10 +50,6 @@ async function getDb(): Promise<Db> {
 
 async function todoCollection(): Promise<Collection<TodoDocument>> {
 	return (await getDb()).collection<TodoDocument>('todos');
-}
-
-async function sessionCollection(): Promise<Collection<SessionDocument>> {
-	return (await getDb()).collection<SessionDocument>('sessions');
 }
 
 async function categoryCollection(): Promise<Collection<CategoryDocument>> {
@@ -85,26 +69,6 @@ function todoView(todo: TodoDocument): Todo {
 		createdAt: todo.createdAt.toISOString(),
 		updatedAt: todo.updatedAt.toISOString()
 	};
-}
-
-export async function createSession(user: User, expiresAt: Date): Promise<string> {
-	const token = randomToken();
-	await (await sessionCollection()).insertOne({ _id: token, user, expiresAt });
-	return token;
-}
-
-export async function getSession(token: string): Promise<User | null> {
-	const session = await (await sessionCollection()).findOne({ _id: token });
-	if (!session) return null;
-	if (session.expiresAt <= new Date()) {
-		await (await sessionCollection()).deleteOne({ _id: token });
-		return null;
-	}
-	return session.user;
-}
-
-export async function deleteSession(token: string): Promise<void> {
-	await (await sessionCollection()).deleteOne({ _id: token });
 }
 
 export async function listTodos(userId: string, completed: boolean, category?: string): Promise<Todo[]> {

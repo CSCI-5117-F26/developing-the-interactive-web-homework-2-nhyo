@@ -13,6 +13,25 @@ Please fill out all of the following sections to help us grade your submission:
 
 <https://TODO.com/>
 
+## Local Development
+
+1. Create a `.env` file in the project root.
+2. Set these environment variables:
+
+   * `BETTER_AUTH_SECRET`
+   * `BETTER_AUTH_URL` (for local development, `http://localhost:5173`)
+   * `MONGODB_URI`
+   * `MONGODB_DB_NAME`
+
+3. Install dependencies and start the app:
+
+   ```text
+   npm install
+   npm run dev
+   ```
+
+The app uses Better Auth email/password authentication. Better Auth user and session data, to-do items, and categories are persisted in MongoDB. Each to-do and category query includes the current user's ID.
+
 ## Challenge Task
 
 * I started the challenge task: [yes/no]
