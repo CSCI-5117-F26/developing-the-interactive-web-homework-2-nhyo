@@ -11,7 +11,7 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Link to Site
 
-[developing-the-interactive-web-home-lilac.vercel.app](https://developing-the-interactive-web-homework-2-nhyo-pp0vo4qcw-nhyo.vercel.app/)
+[developing-the-interactive-web-home-lilac.vercel.app](https://developing-the-interactive-web-home-lilac.vercel.app/)
 
 ## Local Development
 
