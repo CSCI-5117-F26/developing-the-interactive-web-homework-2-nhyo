@@ -41,5 +41,7 @@ The app uses Better Auth email/password authentication. Better Auth user and ses
 ## Any Extra Notes?
 
 Fill in this with anything else you would like us to know about your submission.
+
 A really useful video that let me understand the betterauth h[ttps://www.bilibili.com/video/BV12JnkzwEUd/?spm_id_from=333.337.search-card.all.click&vd_source=f8a12e0022460283544a05e76bdfb9a7](https://www.bilibili.com/video/BV12JnkzwEUd/?spm_id_from=333.337.search-card.all.click&vd_source=f8a12e0022460283544a05e76bdfb9a7)
 
+This was an unexpected discovery! I came across it while adding the previous tutorial video. I found this perspective really interesting. Unfortunately, the video is in Chinese; otherwise, I would definitely share it on Slack.[https://www.bilibili.com/video/BV1ekTZzsEj8/?spm_id_from=333.788.recommend_more_video.2&trackid=web_related_0.router-related-2589621-tj4lz.1796953575897.552&vd_source=f8a12e0022460283544a05e76bdfb9a7](https://www.bilibili.com/video/BV1ekTZzsEj8/?spm_id_from=333.788.recommend_more_video.2&trackid=web_related_0.router-related-2589621-tj4lz.1796953575897.552&vd_source=f8a12e0022460283544a05e76bdfb9a7)
