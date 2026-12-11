@@ -41,3 +41,5 @@ The app uses Better Auth email/password authentication. Better Auth user and ses
 ## Any Extra Notes?
 
 Fill in this with anything else you would like us to know about your submission.
+A really useful video that let me understand the betterauth h[ttps://www.bilibili.com/video/BV12JnkzwEUd/?spm_id_from=333.337.search-card.all.click&vd_source=f8a12e0022460283544a05e76bdfb9a7](https://www.bilibili.com/video/BV12JnkzwEUd/?spm_id_from=333.337.search-card.all.click&vd_source=f8a12e0022460283544a05e76bdfb9a7)
+
